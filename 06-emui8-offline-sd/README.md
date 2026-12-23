@@ -12,7 +12,7 @@
 | display.id | `NRD90M test-keys` | `System 8.0.0.046(0EET)`（2018-07-11 构建，`user/test-keys`） |
 | 分区表 | 49 个分区 | 60 个分区（新增 dto dts odm vbmeta recovery_vbmeta trustfirmware teeos sensorhub …，升级程序自动迁移） |
 | /data | f2fs | 重新格式化（dm-0 加密），49 GB 可用 |
-| 应用 | Kimi 装不上（minSdk 26） | Kimi / DeepSeek / 元宝 / 讯飞星火 / 豆包 全部可装可启动 |
+| 应用 | Kimi 装不上（minSdk 26） | 微信 8.0.81 / Kimi / DeepSeek / 元宝 / 讯飞星火 / 豆包 全部可装可启动；系统不带输入法，需另装（见第五节第 6 步） |
 
 ## 二、为什么前面全失败、这次成了：包分两种
 
@@ -115,6 +115,22 @@ AFTER: System 8.0.0.046(0EET) / 8.0.0 / EmotionUI_8.0.0 / ORANGE
 adb push verify_emui8.sh /data/local/tmp/ && adb shell sh /data/local/tmp/verify_emui8.sh
 .\install_apps.ps1 -Adb <adb.exe> -ApkDir <放 APK 的目录>
 ```
+
+装完的微信 8.0.81（官网 `weixin.qq.com` 最新版，minSdk 24）、Kimi 等都能正常启动。
+
+### 第 6 步：补装输入法（这个包没带）
+
+这个工程包**没有任何输入法**（`ime list -s` 只有华为的安全键盘 `com.huawei.secime`），点输入框不出键盘。装一个第三方输入法并设为默认即可：
+
+```
+adb install -r sogou_ime_xxx.apk          # 任意国产输入法 APK；EMUI 会弹两次"继续安装"
+adb shell ime list -a -s                  # 找到输入法 id，例如 com.sohu.inputmethod.sogou/.SogouIME
+adb shell ime enable com.sohu.inputmethod.sogou/.SogouIME
+adb shell ime set com.sohu.inputmethod.sogou/.SogouIME
+adb shell settings get secure default_input_method   # 核对
+```
+
+注意：搜狗输入法装好后要先打开它一次，走完"同意协议 → 选键盘 → 开启"三步向导，键盘才会真正弹出来；之后在 `设置 → 高级设置 → 语言和输入法` 里可以换。
 
 ## 六、风险与注意
 

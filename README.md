@@ -1,6 +1,8 @@
-# Honor 8 (FRD-AL10) 刷机工具包 —— 从 EMUI 4.1 一路刷到 EMUI 8.0 / Android 8.0
+# 华为荣耀8（Honor 8 / FRD-AL10）刷机工具包 —— EMUI 4.1 一路刷到 EMUI 8.0 / Android 8.0
 
-一套从零开始、**免拆机、不花钱**的老华为/荣耀手机跨大版本刷机工具、脚本和分析笔记。
+> 适用机型：**华为荣耀 8（Honor 8，2016 年，麒麟 950）国行 FRD-AL10 / FRD-AL00 / FRD-DL00**，原系统 EMUI 4.1（Android 6.0）。其他华为/荣耀老机型可参考思路，但脚本里的分区名、镜像和包不通用。
+
+一套从零开始、**免拆机、不花钱**的老华为手机跨大版本刷机工具、脚本和分析笔记。
 本文档记录的是在一台 **荣耀 8（FRD-AL10，EMUI 4.1 / Android 6.0，B171）** 上实测走通的完整过程：
 解锁 bootloader → 写入引导控制块（BCB）→ 自制 recovery 拿日志 → 绕过升级程序的"在线授权检查" → 用 B391 官方包刷到 EMUI 5.0 →
 再用**离线强刷包 + 原厂 recovery 的 SD 升级流程**刷到 **EMUI 8.0 / Android 8.0**，Kimi 等要求 Android 8 的 AI 应用全部装上。
@@ -21,7 +23,7 @@
 | 4.1 → 5.0 | 在 recovery 域直接运行 update.zip 里的升级程序：`/tmp/ub 3 1 /sdcard/update.zip`，42 秒写完 2.88 GB，`script succeeded`，oeminfo 写入 `FRD-AL10C00EMUI50` → **Android 7.0 / EmotionUI_5.0** |
 | 5.0 → 8.0（第一次，失败） | 华为 CDN 上 8.0.0.558 的 OTA 包是 `ONLINE_UPDATE`：三键、`--user_sd_update`、`--update_package=` 三条路全部被"在线授权"拦下（错误栈 `02,02,02,02,10` / `01,04,06,05,02`） |
 | 5.0 → 8.0（成功） | 换成 **`OFFLINE_UPDATE` 的 SD 卡强刷包**：原厂 recovery 读 `/cache/recovery/command` = `--user_sd_update` → dload 引擎 `"package type offine,ignore"` 跳过授权 → 自动迁移分区表（49→60）→ **Android 8.0.0 / EmotionUI_8.0**，前后 3 分钟 |
-| 应用 | Kimi（需 Android 8）、DeepSeek、豆包、讯飞星火、腾讯元宝在 EMUI 8.0 上全部安装并启动 |
+| 应用 | 微信 8.0.81（官网最新版）、Kimi（需 Android 8）、DeepSeek、豆包、讯飞星火、腾讯元宝在 EMUI 8.0 上全部安装并启动；系统没带输入法，另装了搜狗输入法并用 `ime set` 设为默认 |
 
 详细经验见 **[docs/荣耀8_FRD-AL10刷机经验.md](docs/荣耀8_FRD-AL10刷机经验.md)**，面向大众的踩坑总结见 **[docs/荣耀8刷机-头条文章.md](docs/荣耀8刷机-头条文章.md)**。
 
