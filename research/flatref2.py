@@ -1,0 +1,24 @@
+import sys, io, re, struct
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+d = open(sys.argv[1], 'rb').read()
+for pat in [b'Mount outer sdcard failed!', b'/etc/recovery.fstab', b'OTA update from: %s']:
+    i = d.find(pat)
+    print(pat, hex(i))
+    if i < 0: continue
+    page = i & ~0xfff; lo = i & 0xfff
+    n = len(d) // 4
+    words = struct.unpack_from('<%dI' % n, d, 0)
+    out = []
+    for k, w in enumerate(words):
+        if (w & 0xFF800000) == 0x91000000 and ((w >> 10) & 0xFFF) == lo:
+            rn = (w >> 5) & 31
+            for j in range(max(0, k - 8), k):
+                a = words[j]
+                if (a & 0x9F000000) == 0x90000000 and (a & 31) == rn:
+                    imm = (((a >> 5) & 0x7FFFF) << 2) | ((a >> 29) & 3)
+                    if imm & (1 << 20): imm -= 1 << 21
+                    va = j * 4
+                    if (va & ~0xFFF) + (imm << 12) == page:
+                        out.append('%x' % (k * 4))
+                        break
+    print('  refs:', out[:6])

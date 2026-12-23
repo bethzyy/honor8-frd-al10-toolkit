@@ -1,0 +1,5 @@
+Honor 8 FRD-AL10 (SN <YOUR_SN>) bootloader unlock code (written to nvme WVLOCK/USRKEY by nvme_unlock.py)
+code = <YOUR_CODE>
+sha256 = <SHA256 of code>
+# 注：原设备的值已脱敏。每台机器的解锁码来自你的 nvme 原备份或 PotatoNV 方式自行生成；
+# 本仓库的 nvme_unlock.py 只是按 PotatoNV 原理把 code 写进 nvme 的 WVLOCK/USRKEY 7 份副本。

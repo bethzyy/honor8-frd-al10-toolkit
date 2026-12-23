@@ -1,0 +1,25 @@
+# 大文件、镜像、日志、抓包等不入库
+*.zip
+*.app
+*.apk
+*.img
+*.bin
+*.ko
+*.elf
+*.o
+*.so
+*.dll
+*.exe
+*.cpio
+*.img.gz
+dmesg*.txt
+*.log
+out/
+build/
+__pycache__/
+*.pyc
+.venv/
+# 例外：4 KB 的 BCB 样本保留（README 里引用了）
+!02-recovery/bcb_hota_sd_update_zip.bin
+*.log
+run_sd_update.log
